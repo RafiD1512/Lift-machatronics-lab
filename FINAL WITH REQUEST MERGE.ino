@@ -96,15 +96,12 @@ void liftAction(int requested, int current) {
    value1 = analogRead(DoorClosedSensor);
    value2 = analogRead(DoorOpenSensor);
     
-   
-    if (value2  > 800 && value2   < 900){ // if door is closed
-    
-      digitalWrite(DoorDir, HIGH);
-      analogWrite(DoorPwm, 255);
-    }
-     if (value1  > 800 && value1  < 900)  { //if door is open
-      analogWrite(DoorPwm, 0);
-    }
+     while (value2  < 200)  {
+    value2 = analogRead(DoorOpenSensor); // while door is not opened
+    digitalWrite(DoorDir, LOW);
+    analogWrite(DoorPwm, 255);
+  }
+  digitalWrite(DoorPwm,0);
     buttonState = 0;
     insideState =0;
     targetFloor = 0;
