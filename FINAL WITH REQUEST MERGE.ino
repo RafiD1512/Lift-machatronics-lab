@@ -16,6 +16,7 @@ int RequestedPosition = 0;
 int floorReg = 0;
 int liftposition = 0;
 int GointTo = 0;
+int desired = 0;
 
 const int DoorDir = 4; // Direction
 const int DoorPwm = 6; // Speed              
@@ -254,9 +255,12 @@ void loop(){
    RequestedPosition = readButton(buttonPin);
    floorReg = floorPos(dig1, dig2, dig3);
    liftposition = setPosition(floorReg);
-  liftAction(RequestedPosition,liftposition);
-   GointTo = insideButtons(inside);
-  liftAction(GointTo,liftposition);
+  GointTo = insideButtons(inside);
+  desired = GetTarget();
+  liftAction(desired,liftposition);
+   
+
+  
   Serial.println(floorReg);  // Test print: floor reading as a decimal
 
 }
