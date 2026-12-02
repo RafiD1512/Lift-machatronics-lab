@@ -105,7 +105,7 @@ int liftAction(int requested, int current) {
     insideState =0;
 return buttonState;
 return insideState=0;
-  }}
+  }
   
 
  
