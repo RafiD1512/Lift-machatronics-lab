@@ -229,6 +229,7 @@ if (targetFloor == 0){
     targetFloor = buttonState;
   }
 }
+  return targetFloor;
   }
 void setup() {
   Serial.begin(9600);
