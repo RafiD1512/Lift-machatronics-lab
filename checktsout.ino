@@ -122,7 +122,7 @@ return insideState=0;
   
    if (doorState == 0){
 
-   while (value1  < 200)  {
+   while (value1  < 200 || analogRead(DoorClosedSensor) < 200)  {
     analogWrite (LiftSpeed,0);
     value1= analogRead(DoorClosedSensor);
     digitalWrite(DoorDir, LOW);
@@ -147,7 +147,7 @@ return insideState=0;
    int value1 = analogRead(DoorClosedSensor);
    int value2 = analogRead(DoorOpenSensor);
   
-  while (value1  < 200)  {
+  while (value1  < 200 || analogRead(DoorClosedSensor) < 200)  {
     analogWrite (LiftSpeed,0);
     value1= analogRead(DoorClosedSensor);
     digitalWrite(DoorDir, LOW);
@@ -203,7 +203,7 @@ void Passenger(int destination,int current){       // tells lift where to go aft
 void calibrate(int floorReg){
   Serial.println("cal started");
   int value1= analogRead(DoorClosedSensor);
-  while (value1  < 200)  {
+  while (value1  < 200 || analogRead(DoorClosedSensor) < 200)  {
     value1= analogRead(DoorClosedSensor);
     digitalWrite(DoorDir, LOW);
     analogWrite(DoorPwm, 255);
