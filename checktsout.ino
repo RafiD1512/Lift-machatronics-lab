@@ -173,10 +173,10 @@ int insideButtons(int a){
       if (insideValue >= 600) {
         insideState = 7;
       }
-    
+    }
       return insideState;
       
-    }
+    
 }
 
 void Passenger(int destination,int current){       // tells lift where to go after inside buttons pressed
