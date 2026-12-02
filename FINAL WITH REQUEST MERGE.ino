@@ -108,7 +108,7 @@ void liftAction(int requested, int current) {
     buttonState = 0;
     insideState =0;
     targetFloor = 0;
-  }}
+  }
   
 
  
