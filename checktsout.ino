@@ -29,6 +29,7 @@ int doorState=0;
 int value1 =0;
 int value2 = 0;
 
+
 // Reads the button pin and works out which button is pressed
 int readButton(int pin) {
   int sensorValue = analogRead(pin);  // Read the analog value from the button pin
