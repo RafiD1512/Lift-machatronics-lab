@@ -123,6 +123,7 @@ return insideState=0;
    if (doorState == 0){
 
    while (value1  < 200)  {
+    analogWrite (LiftSpeed,0);
     value1= analogRead(DoorClosedSensor);
     digitalWrite(DoorDir, LOW);
     analogWrite(DoorPwm, 255);
@@ -147,6 +148,7 @@ return insideState=0;
    int value2 = analogRead(DoorOpenSensor);
   
   while (value1  < 200)  {
+    analogWrite (LiftSpeed,0);
     value1= analogRead(DoorClosedSensor);
     digitalWrite(DoorDir, LOW);
     analogWrite(DoorPwm, 255);
