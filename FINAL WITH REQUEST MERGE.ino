@@ -87,6 +87,10 @@ int setPosition(int floorReg) {
 
 // Compares the requested floor with the lift position and prints what to do
 void liftAction(int requested, int current) {
+  if (requested <= 0) { // stops lift from doing anything if no floor is requested
+    analogWrite(LiftSpeed, 0);
+    return;
+  }
   if (requested == current) {
     Serial.println(" should stay here");
     Serial.println( current);
