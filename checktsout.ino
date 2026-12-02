@@ -151,6 +151,7 @@ return insideState=0;
     digitalWrite(DoorDir, LOW);
     analogWrite(DoorPwm, 255);
   }
+    analogWrite(DoorPwm, 0);
     
     digitalWrite(LiftDir,LOW);
     analogWrite (LiftSpeed,210);
