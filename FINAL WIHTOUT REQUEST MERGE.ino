@@ -131,7 +131,7 @@ return insideState=0;
     
   digitalWrite(LiftDir,HIGH);
   analogWrite (LiftSpeed,210);
-  if (current == requested+1){
+  if (floorReg == requested+1){
     analogWrite (LiftSpeed,160);
   }
   }
