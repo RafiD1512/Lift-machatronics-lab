@@ -29,6 +29,7 @@ int doorState=0;
 int value1 =0;
 int value2 = 0;
 
+int targetFloor = 0;
 
 // Reads the button pin and works out which button is pressed
 int readButton(int pin) {
@@ -84,7 +85,7 @@ int setPosition(int floorReg) {
 }
 
 // Compares the requested floor with the lift position and prints what to do
-int liftAction(int requested, int current) {
+void liftAction(int requested, int current) {
   if (requested == current) {
     Serial.println(" should stay here");
     Serial.println( current);
@@ -107,8 +108,7 @@ int liftAction(int requested, int current) {
     if (doorState == 1){
     buttonState = 0;
     insideState =0;
-return buttonState;
-return insideState=0;
+    targetFloor = 0;
   }}
   
 
@@ -221,7 +221,16 @@ digitalWrite(LiftDir,HIGH);
    Serial.println("cal finish");
 }
 
-
+int GetTarget() {
+if (targetFloor == 0){
+  if (insideState > 0){
+    targetFloor = insideState;
+  }
+  else if (buttonState > 0){
+    targetFloor = buttonState;
+  }
+}
+  }
 void setup() {
   Serial.begin(9600);
   pinMode(dig1, INPUT_PULLUP);
